@@ -1,0 +1,7 @@
+﻿class: Expense
+table: expense
+fields:
+  title: String
+  amount: double
+  category: String
+  createdAt: DateTime

@@ -10,6 +10,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:my_app_server/src/generated/expense/expense.dart' as _id56o5kw;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -17,6 +18,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../expense/expense_endpoint.dart' as _i4p3kwiy;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -42,6 +44,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'expense': _i4p3kwiy.ExpenseEndpoint()
+        ..initialize(
+          server,
+          'expense',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -342,6 +350,60 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['expense'] = _is.EndpointConnector(
+      name: 'expense',
+      endpoint: endpoints['expense']!,
+      methodConnectors: {
+        'addExpense': _is.MethodConnector(
+          name: 'addExpense',
+          params: {
+            'expense': _is.ParameterDescription(
+              name: 'expense',
+              type: _is.getType<_id56o5kw.Expense>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['expense'] as _i4p3kwiy.ExpenseEndpoint)
+                  .addExpense(
+                    session,
+                    params['expense'],
+                  ),
+        ),
+        'getExpenses': _is.MethodConnector(
+          name: 'getExpenses',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['expense'] as _i4p3kwiy.ExpenseEndpoint)
+                  .getExpenses(session),
+        ),
+        'deleteExpense': _is.MethodConnector(
+          name: 'deleteExpense',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['expense'] as _i4p3kwiy.ExpenseEndpoint)
+                  .deleteExpense(
+                    session,
+                    params['id'],
+                  ),
         ),
       },
     );

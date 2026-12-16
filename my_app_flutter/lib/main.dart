@@ -1,9 +1,10 @@
-// Serverpod's Flutter packages still build on package:flutter/material.dart.
+﻿// Serverpod's Flutter packages still build on package:flutter/material.dart.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'client.dart';
 import 'screens/greetings_screen.dart';
+import 'screens/expense_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const MyHomePage(title: 'Serverpod Example'),
+      home: const ExpenseScreen(),
     );
   }
 }
@@ -61,3 +62,4 @@ class MyHomePage extends StatelessWidget {
     );
   }
 }
+

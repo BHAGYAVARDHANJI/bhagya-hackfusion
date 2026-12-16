@@ -12,6 +12,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:my_app_client/src/protocol/expense/expense.dart' as _ix6836l9;
 import 'package:my_app_client/src/protocol/greetings/greeting.dart'
     as _i7zoypt3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
@@ -352,6 +353,34 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// {@category Endpoint}
+class EndpointExpense extends _isc.EndpointRef {
+  EndpointExpense(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'expense';
+
+  _ida.Future<_ix6836l9.Expense> addExpense(_ix6836l9.Expense expense) =>
+      caller.callServerEndpoint<_ix6836l9.Expense>(
+        'expense',
+        'addExpense',
+        {'expense': expense},
+      );
+
+  _ida.Future<List<_ix6836l9.Expense>> getExpenses() =>
+      caller.callServerEndpoint<List<_ix6836l9.Expense>>(
+        'expense',
+        'getExpenses',
+        {},
+      );
+
+  _ida.Future<void> deleteExpense(int id) => caller.callServerEndpoint<void>(
+    'expense',
+    'deleteExpense',
+    {'id': id},
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -412,6 +441,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
+  late final EndpointExpense expense = EndpointExpense(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final Modules modules = Modules(this);
@@ -420,6 +451,7 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'expense': expense,
     'greeting': greeting,
   };
 

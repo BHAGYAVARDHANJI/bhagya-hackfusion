@@ -11,12 +11,15 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:my_app_client/src/protocol/expense/expense.dart' as _ix6836l9;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'expense/expense.dart' as _i5ihziij;
 import 'greetings/greeting.dart' as _izw8z7ou;
+export 'expense/expense.dart';
 export 'greetings/greeting.dart';
 export 'client.dart';
 
@@ -33,14 +36,20 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_i5ihziij.Expense>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_i5ihziij.Expense?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<List<_ix6836l9.Expense>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Expense',
+          'Greeting',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -67,11 +76,23 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _i5ihziij.Expense) {
+      return _i5ihziij.Expense.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _isc.getType<_i5ihziij.Expense?>()) {
+      return (data != null ? _i5ihziij.Expense.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == List<_ix6836l9.Expense>) {
+      return (data as List)
+              .map((e) => deserialize<_ix6836l9.Expense>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -88,6 +109,7 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _i5ihziij.Expense => 'Expense',
       _izw8z7ou.Greeting => 'Greeting',
       _ => null,
     };
@@ -103,6 +125,8 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _i5ihziij.Expense():
+        return 'Expense';
       case _izw8z7ou.Greeting():
         return 'Greeting';
     }
@@ -126,6 +150,9 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'Expense') {
+      return deserialize<_i5ihziij.Expense>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
