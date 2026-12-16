@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:my_app_client/my_app_client.dart';
 import '../client.dart';
 
@@ -44,12 +44,14 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
   Future<void> _add() async {
     final amount = double.tryParse(_amount.text);
     if (_title.text.trim().isEmpty || amount == null) return;
-    await client.expense.addExpense(Expense(
-      title: _title.text.trim(),
-      amount: amount,
-      category: _category,
-      createdAt: DateTime.now(),
-    ));
+    await client.expense.addExpense(
+      Expense(
+        title: _title.text.trim(),
+        amount: amount,
+        category: _category,
+        createdAt: DateTime.now(),
+      ),
+    );
     _title.clear();
     _amount.clear();
     await _load();
@@ -76,9 +78,13 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text('Total', style: TextStyle(fontSize: 18)),
-                    Text('\u20B9${total.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                            fontSize: 22, fontWeight: FontWeight.bold)),
+                    Text(
+                      '\u20B9${total.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -87,7 +93,9 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             TextField(
               controller: _title,
               decoration: const InputDecoration(
-                  labelText: 'Title', border: OutlineInputBorder()),
+                labelText: 'Title',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 8),
             Row(
@@ -97,7 +105,9 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                     controller: _amount,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                        labelText: 'Amount', border: OutlineInputBorder()),
+                      labelText: 'Amount',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -120,27 +130,27 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text('Error: $_error'))
-                      : ListView.builder(
-                          itemCount: _expenses.length,
-                          itemBuilder: (context, i) {
-                            final e = _expenses[i];
-                            return ListTile(
-                              title: Text(e.title),
-                              subtitle: Text(e.category),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text('\u20B9${e.amount.toStringAsFixed(2)}'),
-                                  IconButton(
-                                    icon: const Icon(Icons.delete),
-                                    onPressed: () => _delete(e.id!),
-                                  ),
-                                ],
+                  ? Center(child: Text('Error: $_error'))
+                  : ListView.builder(
+                      itemCount: _expenses.length,
+                      itemBuilder: (context, i) {
+                        final e = _expenses[i];
+                        return ListTile(
+                          title: Text(e.title),
+                          subtitle: Text(e.category),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('\u20B9${e.amount.toStringAsFixed(2)}'),
+                              IconButton(
+                                icon: const Icon(Icons.delete),
+                                onPressed: () => _delete(e.id!),
                               ),
-                            );
-                          },
-                        ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

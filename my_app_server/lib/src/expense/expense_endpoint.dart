@@ -1,4 +1,4 @@
-﻿import 'package:serverpod/serverpod.dart';
+import 'package:serverpod/serverpod.dart';
 import '../generated/protocol.dart';
 
 class ExpenseEndpoint extends Endpoint {
@@ -17,4 +17,3 @@ class ExpenseEndpoint extends Endpoint {
     await Expense.db.deleteWhere(session, where: (t) => t.id.equals(id));
   }
 }
-
